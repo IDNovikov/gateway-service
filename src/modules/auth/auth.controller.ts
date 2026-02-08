@@ -1,12 +1,13 @@
 import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
-import { LoginUserRequest } from './DTO';
+import { AuthClientGRPC } from './auth.grpc';
+import { RegistrationUserDTO } from './DTO/requests/registrate-user.dto';
 
 @Controller('auth')
 export class AuthController {
-  @Post('login')
+  public constructor(private readonly client: AuthClientGRPC) {}
+  @Post('registration')
   @HttpCode(HttpStatus.OK)
-  public async verifyUser(@Body() dto: LoginUserRequest) {
-    console.log(dto);
-    return { ok: true };
+  public async registration(@Body() dto: RegistrationUserDTO) {
+    return this.client.registration(dto);
   }
 }
